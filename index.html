@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datastark AI — Cybersecurity Built for the AI Era</title>
+<meta name="description" content="Datastark AI builds AI-powered cybersecurity solutions that find and close exposures before attackers do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0D10;
+    --bg-raised: #12151A;
+    --text: #E8EAED;
+    --text-dim: #8B93A1;
+    --steel: #5A6472;
+    --blue: #4F7FFF;
+    --amber: #FF6A3D;
+    --line: rgba(232,234,237,0.08);
+    --radius: 4px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,13,16,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+  }
+  .logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 36px; font-size: 14px; color: var(--text-dim); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .nav-cta:hover { border-color: var(--amber); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 120px 0 100px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-grid div {
+    border: 1px solid var(--line);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .hero h1 {
+    font-size: 64px;
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--blue);
+  }
+  .hero p {
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--text);
+    color: var(--bg);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    transition: background 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--amber); color: var(--bg); }
+
+  /* SECTION SHARED */
+  section { padding: 100px 0; border-top: 1px solid var(--line); }
+  .section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 36px;
+    max-width: 620px;
+    margin-bottom: 60px;
+  }
+
+  /* CAPABILITIES */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .cap-card {
+    background: var(--bg);
+    padding: 40px;
+  }
+  .cap-card .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--blue);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .cap-card h3 { font-size: 20px; margin-bottom: 12px; }
+  .cap-card p { color: var(--text-dim); font-size: 15px; }
+
+  /* PROOF / PLACEHOLDER */
+  .proof-placeholder {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .proof-placeholder .mono { color: var(--steel); font-size: 13px; display: block; margin-bottom: 12px; }
+  .proof-placeholder p { max-width: 440px; margin: 0 auto; }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-item summary {
+    padding: 24px 0;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--steel);
+    font-size: 20px;
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item .faq-body {
+    padding: 0 0 24px;
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 640px;
+  }
+
+  /* CTA STRIP */
+  .cta-strip {
+    text-align: center;
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+  }
+  .cta-strip h2 { font-size: 34px; margin-bottom: 16px; }
+  .cta-strip p { color: var(--text-dim); margin-bottom: 36px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--steel);
+  }
+  .footer-inner a:hover { color: var(--text-dim); }
+  .footer-links { display: flex; gap: 24px; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 17px; }
+    .nav-links { display: none; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 28px; }
+    .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow::before { animation: none; }
+    .flicker { animation: none !important; opacity: 0.2 !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">DATASTARK<span>.</span>AI</div>
+    <div class="nav-links">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#proof">Research</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="mailto:hello@datastark.ai">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid" id="heroGrid"></div>
+  <div class="container hero-content">
+    <div class="eyebrow">AI-Native Cybersecurity</div>
+    <h1>Stark clarity for<br>the <em>AI attack surface.</em></h1>
+    <p>Datastark AI builds intelligent security systems that find real exposures across your infrastructure — before an attacker does — and tell you exactly what to fix.</p>
+    <a class="btn-primary" href="mailto:hello@datastark.ai">Talk to us →</a>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="container">
+    <div class="section-eyebrow">Capabilities</div>
+    <h2 class="section-title">Security built to think, not just scan.</h2>
+  </div>
+  <div class="container">
+    <div class="cap-grid">
+      <div class="cap-card">
+        <span class="tag mono">01 · Detection</span>
+        <h3>See the real exposure</h3>
+        <p>Our systems map how your services, APIs, and infrastructure actually connect — surfacing the exposures that matter instead of flooding you with noise.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag mono">02 · Reasoning</span>
+        <h3>Reason, don't just match rules</h3>
+        <p>Instead of static rule sets, our AI builds an understanding of your environment and adapts its analysis as your systems change.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag mono">03 · Verification</span>
+        <h3>Confirm before you act</h3>
+        <p>Every finding is validated, not guessed. You get evidence your team can trust and act on immediately, not a speculative risk score.</p>
+      </div>
+      <div class="cap-card">
+        <span class="tag mono">04 · Continuity</span>
+        <h3>Stay current, always</h3>
+        <p>Your environment changes daily. Datastark runs continuously, so new deployments and configuration changes get checked as they happen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="container">
+    <div class="section-eyebrow">Research &amp; Results</div>
+    <h2 class="section-title">Proof, coming soon.</h2>
+    <div class="proof-placeholder">
+      <span class="mono">// case-studies.pending</span>
+      <p>We're compiling real findings and results to show here. Check back shortly — or get in touch if you'd like an early look.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Common questions</h2>
+    <div>
+      <details class="faq-item" open>
+        <summary>What does Datastark AI actually do?</summary>
+        <div class="faq-body">We build AI-powered cybersecurity systems that identify real, exploitable exposures across your infrastructure and help your team fix them quickly.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How is this different from traditional security tools?</summary>
+        <div class="faq-body">Most tools flag theoretical risk. Datastark validates exposures so you're acting on confirmed findings, not noise.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Who is this for?</summary>
+        <div class="faq-body">Security and engineering teams who want continuous visibility into their real attack surface without adding headcount.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How do we get started?</summary>
+        <div class="faq-body">Reach out and we'll walk through your environment and where Datastark fits.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="container">
+    <h2>Ready to see your real exposure?</h2>
+    <p>Get in touch and we'll show you what Datastark finds.</p>
+    <a class="btn-primary" href="mailto:hello@datastark.ai">Contact us →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Datastark AI</div>
+    <div class="footer-links">
+      <a href="mailto:hello@datastark.ai">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Signature element: quiet ambient grid that flickers amber at random cells,
+  // suggesting continuous scanning across the attack surface.
+  (function() {
+    var grid = document.getElementById('heroGrid');
+    if (!grid) return;
+    var cols = 24, rows = 10;
+    var cells = [];
+    for (var i = 0; i < cols * rows; i++) {
+      var d = document.createElement('div');
+      grid.appendChild(d);
+      cells.push(d);
+    }
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    function flickerRandomCell() {
+      var idx = Math.floor(Math.random() * cells.length);
+      var cell = cells[idx];
+      cell.style.transition = 'background 0.6s ease, border-color 0.6s ease';
+      cell.style.background = 'rgba(255,106,61,0.12)';
+      cell.style.borderColor = 'rgba(255,106,61,0.35)';
+      setTimeout(function() {
+        cell.style.background = 'transparent';
+        cell.style.borderColor = 'var(--line)';
+      }, 900);
+    }
+    setInterval(flickerRandomCell, 500);
+  })();
+</script>
+
+</body>
+</html>
